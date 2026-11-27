@@ -15,7 +15,6 @@ async def run(client, restart_userbot):
                 await event.edit("No modules found")
                 return
             
-            # Загружаем список отключенных модулей
             disabled_modules = []
             if os.path.exists("disabled_modules.json"):
                 with open("disabled_modules.json", 'r') as f:
@@ -23,10 +22,8 @@ async def run(client, restart_userbot):
                         disabled_modules = json.load(f)
                     except json.JSONDecodeError:
                         disabled_modules = []
-                # Приводим к единому формату (без .py)
                 disabled_modules = [m.replace('.py', '') for m in disabled_modules]
             
-            # Формируем список с статусом
             modules_list = []
             for module_name in modules:
                 status = "Disabled" if module_name in disabled_modules else "Enabled"
