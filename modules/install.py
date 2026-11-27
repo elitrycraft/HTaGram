@@ -43,6 +43,6 @@ async def run(client, restart_userbot):
                     await asyncio.sleep(0.5)
                 except MessageNotModifiedError:
                     pass
-                await restart_userbot()
+                restart_userbot()
             else:
                 await event.delete()
