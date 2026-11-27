@@ -65,7 +65,7 @@ async def run(client, restart_userbot):
                 
                 await event.edit(f"Module {module_name} installed successfully! Restarting userbot...")
                 await asyncio.sleep(0.5)
-                await restart_userbot()
+                restart_userbot()
                 
             except requests.exceptions.RequestException as e:
                 await event.edit(f"Failed to download module: {str(e)}")
